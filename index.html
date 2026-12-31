@@ -3,23 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>隱仙蹤上傳工具</title>
+<title>隱仙蹤｜追尋仙人的蹤跡</title>
+<meta name="description" content="隱仙蹤：隱身在紅塵裡的一股氣。不是宗教、不設教條，生活照常，就是修行。YouTube 說書頻道「隱仙蹤」官方網站。">
+<meta property="og:title" content="隱仙蹤｜追尋仙人的蹤跡">
+<meta property="og:description" content="隱身在紅塵裡的一股氣。不用跑宮廟、不用唸經，生活照常，隨時補一口氣。">
+<meta property="og:image" content="https://immortalaura-tw.github.io/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-body{font-family:"Microsoft JhengHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.8;color:#222}
-h1{font-size:1.6em}
-a{color:#0b57d0}
+:root{
+  --ink:#0b0d10; --ink2:#12161b; --line:rgba(214,178,106,.22);
+  --gold:#d6b26a; --gold2:#f1d9a0; --text:#e9e4d8; --mute:#a59f92;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:300;line-height:1.9;letter-spacing:.04em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Noto Serif TC","Microsoft JhengHei",serif}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;transition:background .4s,padding .4s}
+nav.solid{background:rgba(11,13,16,.88);backdrop-filter:blur(10px);padding:12px 5vw;border-bottom:1px solid var(--line)}
+.logo{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;letter-spacing:.3em;color:var(--gold2)}
+.logo small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:300;font-size:10px;letter-spacing:.42em;color:var(--mute);margin-top:-4px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:14px;letter-spacing:.2em}
+nav ul a{color:var(--mute);transition:color .3s}
+nav ul a:hover{color:var(--gold2)}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:-4%;background:url(img/hero.jpg) center 40%/cover no-repeat;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate;filter:saturate(.85)}
+@keyframes drift{to{transform:scale(1.1) translateY(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 60%,transparent 0%,rgba(11,13,16,.45) 55%,rgba(11,13,16,.95) 100%),
+  linear-gradient(180deg,rgba(11,13,16,.55) 0%,rgba(11,13,16,.1) 40%,rgba(11,13,16,1) 100%)}
+#dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-inner{position:relative;z-index:3;width:100%;padding:0 8vw}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(64px,11vw,150px);letter-spacing:.18em;line-height:1.1;
+  background:linear-gradient(180deg,#fff6dc 0%,var(--gold) 70%,#8c6a2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(214,178,106,.15);opacity:0;animation:rise 1.6s .2s ease-out forwards}
+.hero .tag{font-family:"Noto Serif TC",serif;font-size:clamp(18px,2.2vw,26px);letter-spacing:.6em;color:var(--gold2);margin-top:18px;opacity:0;animation:rise 1.6s .7s ease-out forwards}
+.hero .verse{margin-top:38px;font-size:clamp(14px,1.3vw,17px);color:var(--text);opacity:0;animation:rise 1.6s 1.2s ease-out forwards;line-height:2.3;letter-spacing:.22em}
+.hero .cta{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:rise 1.6s 1.6s ease-out forwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border:1px solid var(--gold);color:var(--gold2);font-size:15px;letter-spacing:.25em;transition:all .35s;background:rgba(11,13,16,.35)}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn.fill{background:linear-gradient(135deg,#e9cc8a,#b8904a);color:#1a1408;border-color:transparent;font-weight:500}
+.btn.fill:hover{filter:brightness(1.1);box-shadow:0 0 30px rgba(214,178,106,.4)}
+.scroll{position:absolute;bottom:30px;left:50%;z-index:3;transform:translateX(-50%);font-size:11px;letter-spacing:.5em;color:var(--mute);text-align:center}
+.scroll::after{content:"";display:block;width:1px;height:46px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:line 2s infinite}
+@keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* sections */
+section{padding:130px 8vw;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.6em;color:var(--gold);margin-bottom:16px}
+h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:clamp(30px,3.6vw,46px);letter-spacing:.14em;line-height:1.5;color:#f5efe1}
+.lead{margin-top:28px;max-width:640px;color:var(--mute);font-size:16px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* about */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:7vw;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;filter:saturate(.85) contrast(1.05)}
+.about-img::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--line);z-index:-1}
+.about p{margin-top:22px;font-size:16.5px;color:#d8d2c4}
+.about .sig{margin-top:34px;font-family:"Noto Serif TC",serif;color:var(--gold2);letter-spacing:.3em}
+
+/* pillars */
+.pillars{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 50%,var(--ink) 100%);text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px;text-align:left}
+.card{padding:46px 38px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(214,178,106,.06),transparent 60%);transition:transform .5s,border-color .5s}
+.card:hover{transform:translateY(-6px);border-color:rgba(214,178,106,.55)}
+.card .num{font-family:"Noto Serif TC",serif;font-size:46px;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
+.card h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:23px;letter-spacing:.18em;margin:22px 0 14px;color:#f5efe1}
+.card p{color:var(--mute);font-size:15px}
+.mantra{margin-top:90px;font-family:"Noto Serif TC",serif;font-size:clamp(18px,2vw,24px);letter-spacing:.35em;line-height:2.4;color:var(--gold2)}
+.mantra span{display:block}
+
+/* videos */
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.v{display:block;group:1}
+.v .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.v .th img{width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .7s;filter:brightness(.85)}
+.v:hover .th img{transform:scale(1.07);filter:brightness(1)}
+.v .th::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#fff;opacity:0;transition:opacity .4s;background:rgba(0,0,0,.25)}
+.v:hover .th::after{opacity:1}
+.v .kind{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.3em;color:var(--gold);border:1px solid var(--line);padding:2px 10px}
+.v h4{margin-top:10px;font-weight:400;font-size:14.5px;line-height:1.75;color:#ddd6c6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* join */
+.join{text-align:center;overflow:hidden}
+.join::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(214,178,106,.16),transparent 62%);pointer-events:none;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.7}}
+.orb{width:120px;height:120px;margin:0 auto 46px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff8e2 0%,#f1d9a0 22%,rgba(214,178,106,.55) 48%,transparent 72%);box-shadow:0 0 80px 20px rgba(214,178,106,.35);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 120px 34px rgba(214,178,106,.45)}}
+.join p.big{margin:28px auto 0;max-width:720px;font-size:18px;color:#e6dfcf;line-height:2.1}
+.join .cta{margin-top:46px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.motto{margin-top:60px;font-family:"Noto Serif TC",serif;color:var(--gold2);letter-spacing:.3em;font-size:17px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:60px 8vw 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;font-size:14px;color:var(--mute)}
+footer h5{font-size:12px;letter-spacing:.4em;color:var(--gold);margin-bottom:16px;font-weight:400}
+footer li{list-style:none;margin:8px 0}
+footer a:hover{color:var(--gold2)}
+.copy{grid-column:1/-1;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .about{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:repeat(2,1fr)}
+  footer{grid-template-columns:1fr}
+  section{padding:96px 7vw}
+  .hero h1{letter-spacing:.1em}
+}
 </style>
 </head>
 <body>
-<h1>隱仙蹤上傳工具</h1>
-<p>這是 YouTube 頻道「隱仙蹤」（@ImmortalAuraTW）自用的內部小工具，只給頻道擁有者本人使用，不對外提供服務。</p>
-<p>用途：上傳與排程頻道自己的影片、設定縮圖與字幕、管理播放清單、發布與置頂頻道自己的留言、讀取頻道自己的觀看數據。</p>
-<ul>
-<li><a href="privacy.html">隱私權政策 Privacy Policy</a></li>
-<li><a href="terms.html">服務條款 Terms of Service</a></li>
-</ul>
-<p>YouTube 頻道：<a href="https://www.youtube.com/@ImmortalAuraTW">https://www.youtube.com/@ImmortalAuraTW</a></p>
-<hr>
-<p><strong>Immortal Aura Upload Tool</strong> is a private, internal tool used only by the owner of the YouTube channel "隱仙蹤" (@ImmortalAuraTW) to upload, schedule and manage the channel's own videos, comments and analytics. It is not offered to the public.</p>
+
+<nav id="nav">
+  <a href="#top" class="logo">隱仙蹤<small>IMMORTAL AURA</small></a>
+  <ul>
+    <li><a href="#about">關於</a></li>
+    <li><a href="#way">理念</a></li>
+    <li><a href="#videos">影片</a></li>
+    <li><a href="#join">免費體驗</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <canvas id="dust"></canvas>
+  <div class="hero-inner">
+    <h1>隱仙蹤</h1>
+    <div class="tag">追尋仙人的蹤跡</div>
+    <div class="verse">隱跡紅塵深處，笑談因果聚散；<br>點一盞心燈，理順人間千般氣。</div>
+    <div class="cta">
+      <a class="btn fill" href="https://www.youtube.com/@ImmortalAuraTW" target="_blank" rel="noopener">▶ 看說書影片</a>
+      <a class="btn" href="#join">免費體驗不朽靈氣</a>
+    </div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<section id="about">
+  <div class="about">
+    <div class="about-img reveal"><img src="img/about.jpg" alt="隱仙蹤" loading="lazy"></div>
+    <div class="reveal">
+      <div class="eyebrow">ABOUT</div>
+      <h2>隱身在紅塵裡的<br>一股氣</h2>
+      <p>隱仙蹤，是隱身在世間的隱士蹤跡。</p>
+      <p>人生下來是乾淨的，只是一路被生活磨、被別人的期待壓，少了一股氣，日子才處處卡。</p>
+      <p>這裡不是宗教，不叫你拜誰、不叫你唸經上課，只談氣與磁場；生活照常，就是修行。</p>
+      <div class="sig">—— 跟著隱仙蹤，追尋仙人的蹤跡</div>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="way">
+  <div class="reveal">
+    <div class="eyebrow">THE WAY</div>
+    <h2>直接・簡單・快速</h2>
+    <p class="lead" style="margin:28px auto 0">這是隱仙蹤從第一天到現在都沒變的法則。</p>
+  </div>
+  <div class="grid3">
+    <div class="card reveal">
+      <div class="num">壹</div>
+      <h3>不是宗教</h3>
+      <p>不設教條、不洗腦、不開課，也不影響你原本的信仰。你相信，任何神都可以是你心中的主神；你不信，那就只是一股氣的運行。</p>
+    </div>
+    <div class="card reveal">
+      <div class="num">貳</div>
+      <h3>懶人修行</h3>
+      <p>不用四處找課程、不用跑宮廟、不必唸經拜神。工作、遊玩、聚會照常，生活本身就是修行；把省下的時間，還給自己和家人。</p>
+    </div>
+    <div class="card reveal">
+      <div class="num">參</div>
+      <h3>放下不如放著</h3>
+      <p>放不下的事，不用逼自己丟掉。先放在一旁，不再抓著它過日子。修無形，不如修自性。</p>
+    </div>
+  </div>
+  <div class="mantra reveal">
+    <span>人力有時窮，窮時困潦倒；</span>
+    <span>氣盛運則強，氣衰而運弱。</span>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="vhead reveal">
+    <div>
+      <div class="eyebrow">LATEST STORIES</div>
+      <h2>關煞劫厄・說書</h2>
+      <p class="lead">每一集挑一道關、一個煞，說一段人間故事，再看隱仙蹤怎麼看。</p>
+    </div>
+    <a class="btn" href="https://www.youtube.com/@ImmortalAuraTW/videos" target="_blank" rel="noopener">全部影片 →</a>
+  </div>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+
+<section class="join" id="join">
+  <div class="reveal" style="position:relative">
+    <div class="orb"></div>
+    <div class="eyebrow">FREE TRIAL</div>
+    <h2>累了，就來補一口氣</h2>
+    <p class="big">想免費體驗不朽靈氣，無距離能量替換的神奇，<br>加入隱仙蹤 FB、私訊「體驗+1」。<br>即刻有專人為妳服務 ☺️</p>
+    <div class="cta">
+      <a class="btn fill" href="https://m.me/Immortal56888" target="_blank" rel="noopener">私訊 體驗+1</a>
+      <a class="btn" href="https://www.facebook.com/Immortal56888" target="_blank" rel="noopener">隱仙蹤 FB 粉專</a>
+    </div>
+    <div class="motto">沒事！路再難走，我一直都在。</div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="logo" style="font-size:20px">隱仙蹤<small>IMMORTAL AURA</small></div>
+    <p style="margin-top:18px;max-width:340px">隱身在紅塵裡的一股氣。不用跑宮廟、不用唸經，生活照常，隨時補一口氣。</p>
+  </div>
+  <div>
+    <h5>追蹤</h5>
+    <ul>
+      <li><a href="https://www.youtube.com/@ImmortalAuraTW" target="_blank" rel="noopener">YouTube｜隱仙蹤</a></li>
+      <li><a href="https://www.facebook.com/Immortal56888" target="_blank" rel="noopener">Facebook｜隱仙蹤</a></li>
+      <li><a href="https://www.facebook.com/13academy" target="_blank" rel="noopener">Facebook｜十三學苑</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>說明</h5>
+    <ul>
+      <li><a href="privacy.html">隱私權政策</a></li>
+      <li><a href="terms.html">服務條款</a></li>
+    </ul>
+  </div>
+  <div class="copy"><span>© 2027 隱仙蹤 Immortal Aura</span><span>影片內容為說書與個人見解，傳說故事請當故事聽。</span></div>
+</footer>
+
+<script>
+// 最新影片（之後更新只改這裡）
+const VIDEOS = [
+  ["yj01flwAaVU","桃花劫","妳爸半夜對著手機笑得像少年，小心!!螢幕裡那張臉，是畫皮鬼一筆一筆描出來的"],
+  ["GXTsRsXbZXE","地厄","民間說的被困住的地縛靈：被一塊地、一間屋子困住的那一關"],
+  ["rIr7qR3xcM0","咒厄","邪術師在月老殿前哭了三天三夜，騙走那把剪刀！他剪的不是姻緣，是一個人身邊所有的貴人"],
+  ["OSQ8ZfGyxgw","大耗煞","越拜越靈的小廟，千萬別再去還願!!他許的願全實現了，家人卻一個接一個出事"],
+  ["v6vxpc1McNk","紅豔煞","寂寞太久的女人，最怕半夜有人敲窗!!一個人去日本看雪，回來後冷氣口飄出了雪"],
+  ["IpKdnSnUWng","截路空亡","夜路上有人叫妳名字，千萬別回頭!!：守靈夜，竹林裡阿嬤的聲音一直喊他"],
+  ["eVfIIHtEQPM","口舌關","雪女饒他一命，只要他一輩子別說；十年後他在妻子燈下，全說了出來"],
+  ["xapHBQwg65c","寡宿煞","阿嬤說她命帶寡宿，四十六歲那年冬至，她真的一個人搓完了一整盤湯圓"],
+];
+document.getElementById("vgrid").innerHTML = VIDEOS.map(([id,k,t]) => `
+  <a class="v reveal" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+    <div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${k}" loading="lazy"></div>
+    <span class="kind">${k}</span><h4>${t}</h4>
+  </a>`).join("");
+
+// 導覽列
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 60), {passive:true});
+
+// 捲動浮現
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach((el,i) => { el.style.transitionDelay = (i % 4) * 0.12 + "s"; io.observe(el); });
+
+// 金色粒子
+const cv = document.getElementById("dust"), cx = cv.getContext("2d");
+let W, H, P = [];
+function size(){ W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio; }
+size(); addEventListener("resize", size);
+const N = matchMedia("(max-width:900px)").matches ? 45 : 90;
+for (let i = 0; i < N; i++) P.push({x:Math.random(), y:Math.random(), r:Math.random()*1.8+.4, s:Math.random()*.00035+.0001, a:Math.random()*Math.PI*2, w:Math.random()*.0004});
+(function tick(){
+  cx.clearRect(0,0,W,H);
+  for (const p of P) {
+    p.y -= p.s; p.a += .01; p.x += Math.sin(p.a) * p.w;
+    if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+    const g = .35 + .45 * Math.sin(p.a * 1.7) ** 2;
+    cx.beginPath(); cx.arc(p.x*W, p.y*H, p.r*devicePixelRatio, 0, 7);
+    cx.fillStyle = `rgba(241,217,160,${g})`; cx.shadowColor = "rgba(214,178,106,.9)"; cx.shadowBlur = 8*devicePixelRatio; cx.fill();
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
